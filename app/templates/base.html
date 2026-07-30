@@ -4,9 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}AI Agent Hub{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#0f1117',
+                        panel: '#171923',
+                        panel2: '#1f2230',
+                        border: '#2a2d3a',
+                        primary: '#7c5cff',
+                        primary2: '#5c3dff',
+                        muted: '#9a9ab0',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="bg-bg text-gray-100">
     {% block content %}{% endblock %}
     <script src="/static/js/main.js"></script>
 </body>

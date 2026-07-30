@@ -1,64 +1,87 @@
 {% extends "base.html" %}
 {% block title %}Dashboard — AI Agent Hub{% endblock %}
 {% block content %}
-<div class="app-layout">
+<div class="flex min-h-screen">
 
-    <aside class="sidebar">
-        <div class="sidebar-logo">🤖 <span>AI Agent Hub</span></div>
-        <nav class="sidebar-menu">
-            <a href="#" class="menu-item active" data-tab="chat">
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-panel border-r border-border flex flex-col p-4 sticky top-0 h-screen">
+        <div class="flex items-center gap-2 text-lg font-bold text-primary mb-8 px-2">
+            🤖 <span>AI Agent Hub</span>
+        </div>
+
+        <nav class="flex flex-col gap-1 flex-1">
+            <a href="#" class="menu-item active flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm text-muted transition" data-tab="chat">
                 💬 <span>AI Chat</span>
             </a>
-            <a href="#" class="menu-item" data-tab="history">
+            <a href="#" class="menu-item flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm text-muted transition" data-tab="history">
                 🕓 <span>Suhbatlar tarixi</span>
             </a>
-            <a href="#" class="menu-item" data-tab="agent">
+            <a href="#" class="menu-item flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm text-muted transition" data-tab="agent">
                 ⚙️ <span>Agent sozlamalari</span>
             </a>
-            <a href="#" class="menu-item" data-tab="profile">
+            <a href="#" class="menu-item flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm text-muted transition" data-tab="profile">
                 👤 <span>Profil</span>
             </a>
         </nav>
-        <button id="logout-btn" class="logout-btn">🚪 Chiqish</button>
+
+        <button id="logout-btn"
+            class="mt-auto px-3.5 py-3 bg-transparent border border-border rounded-lg text-muted text-sm hover:border-red-500 hover:text-red-500 transition">
+            🚪 Chiqish
+        </button>
     </aside>
 
-    <main class="main-content">
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col p-9">
 
-        <header class="topbar">
-            <h1>AI Agent — Chat</h1>
-            <div class="user-badge" id="user-badge">Yuklanmoqda...</div>
+        <header class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-semibold">AI Agent — Chat</h1>
+            <div id="user-badge" class="bg-panel border border-border px-4 py-2 rounded-full text-sm text-muted">
+                Yuklanmoqda...
+            </div>
         </header>
 
-        <section id="tab-chat" class="tab-content active">
-            <div class="chat-window" id="chat-window">
-                <div class="chat-empty" id="chat-empty">
+        <!-- CHAT TAB -->
+        <section id="tab-chat" class="tab-content active flex flex-col" style="height: calc(100vh - 150px);">
+            <div id="chat-window"
+                class="flex-1 bg-panel border border-border rounded-2xl p-6 overflow-y-auto flex flex-col gap-3.5">
+                <div id="chat-empty" class="text-muted text-center text-sm mt-10">
                     👋 Salom! Men sizning AI agentingizman. Savolingizni yozing.
                 </div>
             </div>
-            <form id="chat-form" class="chat-input-bar">
-                <input type="text" id="chat-input" placeholder="Xabaringizni yozing..." autocomplete="off" required>
-                <button type="submit">Yuborish</button>
+            <form id="chat-form" class="flex gap-3 mt-4">
+                <input type="text" id="chat-input" placeholder="Xabaringizni yozing..." autocomplete="off" required
+                    class="flex-1 px-4.5 py-3.5 bg-panel border border-border rounded-xl text-gray-100 text-sm outline-none focus:border-primary transition">
+                <button type="submit"
+                    class="px-6 py-3.5 rounded-xl text-white font-semibold text-sm"
+                    style="background: linear-gradient(135deg, #7c5cff, #5c3dff);">
+                    Yuborish
+                </button>
             </form>
         </section>
 
+        <!-- HISTORY TAB -->
         <section id="tab-history" class="tab-content">
-            <h2>Suhbatlar tarixi</h2>
-            <p class="muted">Barcha AI agent bilan yozishmalaringiz shu yerda.</p>
-            <div id="history-list" class="history-list"></div>
+            <h2 class="text-lg font-semibold mb-1">Suhbatlar tarixi</h2>
+            <p class="text-muted text-sm mb-5">Barcha AI agent bilan yozishmalaringiz shu yerda.</p>
+            <div id="history-list" class="flex flex-col gap-2.5"></div>
         </section>
 
+        <!-- AGENT SETTINGS TAB -->
         <section id="tab-agent" class="tab-content">
-            <h2>Agent sozlamalari</h2>
-            <div class="info-card">
+            <h2 class="text-lg font-semibold mb-5">Agent sozlamalari</h2>
+            <div class="bg-panel border border-border rounded-2xl p-6 text-sm leading-8">
                 <p><strong>Model:</strong> Mistral Large</p>
-                <p><strong>Status:</strong> <span class="status-dot"></span> Faol</p>
+                <p><strong>Status:</strong> <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1.5"></span> Faol</p>
                 <p><strong>Vazifa:</strong> Umumiy yordamchi AI agent</p>
             </div>
         </section>
 
+        <!-- PROFILE TAB -->
         <section id="tab-profile" class="tab-content">
-            <h2>Profil</h2>
-            <div class="info-card" id="profile-card">Yuklanmoqda...</div>
+            <h2 class="text-lg font-semibold mb-5">Profil</h2>
+            <div id="profile-card" class="bg-panel border border-border rounded-2xl p-6 text-sm leading-8">
+                Yuklanmoqda...
+            </div>
         </section>
 
     </main>

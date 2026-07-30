@@ -1,22 +1,38 @@
 {% extends "base.html" %}
 {% block title %}Kirish — AI Agent Hub{% endblock %}
 {% block content %}
-<div class="auth-page">
-    <div class="auth-brand">
-        <div class="logo">🤖 AI Agent Hub</div>
-        <p>Sun'iy intellekt agenti bilan ishlashni boshlang</p>
+<div class="min-h-screen flex flex-col items-center justify-center gap-8 px-5"
+     style="background: radial-gradient(circle at top, #1a1d29 0%, #0f1117 70%);">
+
+    <div class="text-center">
+        <div class="text-3xl font-bold text-primary mb-2">🤖 AI Agent Hub</div>
+        <p class="text-muted text-sm">Sun'iy intellekt agenti bilan ishlashni boshlang</p>
     </div>
-    <div class="auth-box">
-        <h2>Kirish</h2>
-        <div id="error-box" class="error-box"></div>
-        <form id="login-form">
-            <label>Username</label>
-            <input type="text" id="username" required>
-            <label>Parol</label>
-            <input type="password" id="password" required>
-            <button type="submit">Kirish</button>
+
+    <div class="bg-panel border border-border rounded-2xl p-9 w-full max-w-sm shadow-2xl">
+        <h2 class="text-xl font-semibold mb-5">Kirish</h2>
+
+        <div id="error-box" class="hidden bg-red-950 border border-red-800 text-red-400 text-sm px-4 py-2.5 rounded-lg mb-3"></div>
+
+        <form id="login-form" class="flex flex-col">
+            <label class="text-xs text-muted mt-3 mb-1.5">Username</label>
+            <input type="text" id="username" required
+                class="w-full px-3.5 py-3 bg-bg border border-border rounded-lg text-gray-100 text-sm outline-none focus:border-primary transition">
+
+            <label class="text-xs text-muted mt-3 mb-1.5">Parol</label>
+            <input type="password" id="password" required
+                class="w-full px-3.5 py-3 bg-bg border border-border rounded-lg text-gray-100 text-sm outline-none focus:border-primary transition">
+
+            <button type="submit"
+                class="mt-6 w-full py-3 rounded-lg text-white font-semibold text-sm hover:opacity-90 transition"
+                style="background: linear-gradient(135deg, #7c5cff, #5c3dff);">
+                Kirish
+            </button>
         </form>
-        <p class="switch-link">Hisobingiz yo'qmi? <a href="/register">Ro'yxatdan o'tish</a></p>
+
+        <p class="text-center text-sm text-muted mt-5">
+            Hisobingiz yo'qmi? <a href="/register" class="text-primary font-semibold">Ro'yxatdan o'tish</a>
+        </p>
     </div>
 </div>
 {% endblock %}

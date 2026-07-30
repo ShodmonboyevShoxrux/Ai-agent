@@ -1,0 +1,64 @@
+/* Faqat Tailwind qamrab olmaydigan maxsus stillar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-thumb {
+    background: #2a2d3a;
+    border-radius: 10px;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* Menyu va tablar uchun holat boshqaruvi */
+.menu-item.active {
+    background: linear-gradient(135deg, #7c5cff, #5c3dff);
+    color: white;
+}
+.menu-item:hover:not(.active) {
+    background: #1f2230;
+    color: #e6e6e6;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: flex;
+    flex-direction: column;
+}
+#tab-history.active, #tab-agent.active, #tab-profile.active {
+    display: block;
+}
+
+/* Chat pufakchalari */
+.msg {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #7c5cff, #5c3dff);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+.msg.assistant {
+    align-self: flex-start;
+    background: #1f2230;
+    color: #e6e6e6;
+    border-bottom-left-radius: 4px;
+}
+.history-item {
+    background: #171923;
+    border: 1px solid #2a2d3a;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px;
+}
+.history-item .role {
+    color: #7c5cff;
+    font-weight: 600;
+    margin-right: 8px;
+}
