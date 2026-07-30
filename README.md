@@ -96,18 +96,7 @@ uvicorn app.main:app --reload
 
 Full interactive API docs available at: `http://127.0.0.1:8000/docs`
 
-## 📸 Screenshots
 
-## 📸 Screenshots
-
-### Login
-![Login](screenshots/login.png)
-
-### Register
-![Register](screenshots/register.png)
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
 
 ## 👤 Author
 Shoxrux Shodmonboyev
