@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Agent Hub{% endblock %}
+{% block content %}
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">🤖 <span>AI Agent Hub</span></div>
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" data-tab="chat">
+                💬 <span>AI Chat</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="history">
+                🕓 <span>Suhbatlar tarixi</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="agent">
+                ⚙️ <span>Agent sozlamalari</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="profile">
+                👤 <span>Profil</span>
+            </a>
+        </nav>
+        <button id="logout-btn" class="logout-btn">🚪 Chiqish</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>AI Agent — Chat</h1>
+            <div class="user-badge" id="user-badge">Yuklanmoqda...</div>
+        </header>
+
+        <section id="tab-chat" class="tab-content active">
+            <div class="chat-window" id="chat-window">
+                <div class="chat-empty" id="chat-empty">
+                    👋 Salom! Men sizning AI agentingizman. Savolingizni yozing.
+                </div>
+            </div>
+            <form id="chat-form" class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Xabaringizni yozing..." autocomplete="off" required>
+                <button type="submit">Yuborish</button>
+            </form>
+        </section>
+
+        <section id="tab-history" class="tab-content">
+            <h2>Suhbatlar tarixi</h2>
+            <p class="muted">Barcha AI agent bilan yozishmalaringiz shu yerda.</p>
+            <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section id="tab-agent" class="tab-content">
+            <h2>Agent sozlamalari</h2>
+            <div class="info-card">
+                <p><strong>Model:</strong> Mistral Large</p>
+                <p><strong>Status:</strong> <span class="status-dot"></span> Faol</p>
+                <p><strong>Vazifa:</strong> Umumiy yordamchi AI agent</p>
+            </div>
+        </section>
+
+        <section id="tab-profile" class="tab-content">
+            <h2>Profil</h2>
+            <div class="info-card" id="profile-card">Yuklanmoqda...</div>
+        </section>
+
+    </main>
+</div>
+{% endblock %}
