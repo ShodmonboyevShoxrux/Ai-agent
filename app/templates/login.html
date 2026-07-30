@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Kirish — AI Agent Hub{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-brand">
+        <div class="logo">🤖 AI Agent Hub</div>
+        <p>Sun'iy intellekt agenti bilan ishlashni boshlang</p>
+    </div>
+    <div class="auth-box">
+        <h2>Kirish</h2>
+        <div id="error-box" class="error-box"></div>
+        <form id="login-form">
+            <label>Username</label>
+            <input type="text" id="username" required>
+            <label>Parol</label>
+            <input type="password" id="password" required>
+            <button type="submit">Kirish</button>
+        </form>
+        <p class="switch-link">Hisobingiz yo'qmi? <a href="/register">Ro'yxatdan o'tish</a></p>
+    </div>
+</div>
+{% endblock %}
