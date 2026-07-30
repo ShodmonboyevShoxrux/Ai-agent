@@ -9,3 +9,4 @@ mistralai
 python-dotenv
 pymysql
 cryptography
+email-validator

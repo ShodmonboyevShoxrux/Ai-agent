@@ -1,7 +1,7 @@
 import os
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from mistralai import Mistral
+from mistralai.client import Mistral
 from dotenv import load_dotenv
 
 from app.database import get_db
